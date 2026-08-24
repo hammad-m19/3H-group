@@ -218,17 +218,11 @@ ${resumeText}
 app.get('/api/applications', async (req, res) => {
     try {
         const apps = await Application.find()
+            .select('-resumeBuffer -resumeText')
             .populate('jobId', 'title')
             .sort({ aiScore: -1 }); // Sort by AI score descending
 
-        // Don't send the full resume buffer in the list API to save bandwidth
-        const safeApps = apps.map(app => {
-            const obj = app.toObject();
-            delete obj.resumeBuffer;
-            return obj;
-        });
-
-        res.json(safeApps);
+        res.json(apps);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -382,7 +376,9 @@ app.post('/api/admin/chat', async (req, res) => {
             filter.jobId = jobId;
         }
 
-        const apps = await Application.find(filter).populate('jobId', 'title');
+        const apps = await Application.find(filter)
+            .select('-resumeBuffer')
+            .populate('jobId', 'title');
 
         // Prepare data for AI
         const candidates = apps.map(app => ({
@@ -466,7 +462,9 @@ app.post('/api/send-interview-email', async (req, res) => {
             return res.status(400).json({ error: 'Missing required fields' });
         }
 
-        const applications = await Application.find({ _id: { $in: applicationIds } }).populate('jobId');
+        const applications = await Application.find({ _id: { $in: applicationIds } })
+            .select('-resumeBuffer -resumeText')
+            .populate('jobId');
         if (!applications || applications.length === 0) {
             return res.status(404).json({ error: 'Applications not found' });
         }
