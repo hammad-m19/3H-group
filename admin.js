@@ -518,6 +518,19 @@
                                     <option value="starred">Starred Only</option>
                                 </select>
                             </div>
+                            <div>
+                                <label style="color:var(--text-secondary); margin-right:10px;">Date:</label>
+                                <select id="appDateFilter" style="padding:8px; border-radius:6px; background:var(--bg-tertiary); color:white; border:1px solid #444; width:150px;">
+                                    <option value="all">All Time</option>
+                                    <option value="today">Today</option>
+                                    <option value="last24">Last 24 Hours</option>
+                                    <option value="last3">Last 3 Days</option>
+                                    <option value="last7">Last 7 Days</option>
+                                </select>
+                            </div>
+                            <div style="flex-grow: 1;">
+                                <input type="text" id="appSearchFilter" placeholder="Search name, email, phone..." style="padding:8px; border-radius:6px; background:var(--bg-tertiary); color:white; border:1px solid #444; width:100%; max-width:300px;">
+                            </div>
                         </div>
                         <div id="admin-applications-list" style="margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
                             <p style="color:var(--text-secondary);">Loading applications...</p>
@@ -803,6 +816,20 @@ Mian Mahmood: 0321-6699123</textarea>
         const starredFilter = document.getElementById('appStarredFilter');
         if(starredFilter) {
             starredFilter.addEventListener('change', () => {
+                renderAdminApplications();
+            });
+        }
+
+        const dateFilter = document.getElementById('appDateFilter');
+        if(dateFilter) {
+            dateFilter.addEventListener('change', () => {
+                renderAdminApplications();
+            });
+        }
+
+        const searchFilter = document.getElementById('appSearchFilter');
+        if(searchFilter) {
+            searchFilter.addEventListener('input', () => {
                 renderAdminApplications();
             });
         }
@@ -1469,10 +1496,14 @@ Mian Mahmood: 0321-6699123</textarea>
         const scoreFilterSelect = document.getElementById('appScoreFilter');
         
         const starredFilterSelect = document.getElementById('appStarredFilter');
+        const dateFilterSelect = document.getElementById('appDateFilter');
+        const searchInput = document.getElementById('appSearchFilter');
         
         const selectedJobId = filterSelect ? filterSelect.value : 'all';
         const selectedScoreFilter = scoreFilterSelect ? scoreFilterSelect.value : 'all';
         const selectedStarredFilter = starredFilterSelect ? starredFilterSelect.value : 'all';
+        const selectedDateFilter = dateFilterSelect ? dateFilterSelect.value : 'all';
+        const searchQuery = searchInput ? searchInput.value.toLowerCase() : '';
         
         const starredApps = JSON.parse(localStorage.getItem('3h_starred_apps') || '[]');
 
@@ -1504,6 +1535,31 @@ Mian Mahmood: 0321-6699123</textarea>
             appsToRender = appsToRender.slice().sort((a, b) => a.aiScore - b.aiScore);
         }
 
+        // 3. Filter by Date
+        if (selectedDateFilter !== 'all') {
+            const now = new Date();
+            let limitDate = new Date();
+            if (selectedDateFilter === 'today') {
+                limitDate.setHours(0, 0, 0, 0);
+            } else if (selectedDateFilter === 'last24') {
+                limitDate.setHours(now.getHours() - 24);
+            } else if (selectedDateFilter === 'last3') {
+                limitDate.setDate(now.getDate() - 3);
+            } else if (selectedDateFilter === 'last7') {
+                limitDate.setDate(now.getDate() - 7);
+            }
+            appsToRender = appsToRender.filter(app => app.createdAt && new Date(app.createdAt) >= limitDate);
+        }
+
+        // 4. Filter by Search (Name, Email, Phone)
+        if (searchQuery) {
+            appsToRender = appsToRender.filter(app => {
+                return (app.name && app.name.toLowerCase().includes(searchQuery)) ||
+                       (app.email && app.email.toLowerCase().includes(searchQuery)) ||
+                       (app.phone && app.phone.toLowerCase().includes(searchQuery));
+            });
+        }
+
         if (appsToRender.length === 0) {
             container.innerHTML = '<p style="color:var(--text-secondary);">No applications match the current filter.</p>';
             return;
@@ -1533,7 +1589,7 @@ Mian Mahmood: 0321-6699123</textarea>
                                 <button class="star-btn" data-id="${app._id}" style="background:transparent; border:none; cursor:pointer; font-size:1.4rem; padding:0; color:${isStarred ? '#fbbf24' : '#4b5563'}; line-height: 1;" title="${isStarred ? 'Remove from favorites' : 'Mark as favorite'}">${isStarred ? '★' : '☆'}</button>
                             </div>
                             <p style="color:sandybrown; font-size:0.9rem; margin-bottom:5px;">${app.email} | Applied for: <strong>${app.jobId ? app.jobId.title : 'Deleted Job'}</strong></p>
-                            <p style="color:sandybrown; font-size:0.85rem; margin-bottom:10px;">📞 ${app.phone || 'N/A'} | 📍 ${app.address || 'N/A'}</p>
+                            <p style="color:sandybrown; font-size:0.85rem; margin-bottom:10px;">📞 ${app.phone || 'N/A'} | 📍 ${app.address || 'N/A'} | 🕒 ${app.createdAt ? new Date(app.createdAt).toLocaleDateString() + ' ' + new Date(app.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'N/A'}</p>
                             <a href="/api/applications/${app._id}/resume" target="_blank" class="btn" style="background:#3b82f6; color:white; padding:5px 12px; border-radius:6px; font-size:0.85rem; text-decoration:none; display:inline-block;">📄 View CV</a>
                             ${(app.aiRationale && (app.aiRationale.startsWith('AI evaluation failed') || app.aiRationale.startsWith('AI evaluation paused'))) ? 
                                 `<button class="retry-ai-btn btn" data-id="${app._id}" style="background:#8b5cf6; color:white; padding:5px 12px; border-radius:6px; font-size:0.85rem; border:none; cursor:pointer; margin-left:10px;">🔄 Retry AI</button>` : ''}
