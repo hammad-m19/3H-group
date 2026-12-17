@@ -5,9 +5,7 @@
 (function () {
     'use strict';
 
-    const DEFAULT_PASSWORD = '3hgroup2024';
     const STORAGE_KEYS = {
-        PASSWORD_HASH: '3h_admin_pw',
         HERO_TITLE: '3h_hero_title',
         HERO_SUBTITLE: '3h_hero_subtitle',
         SERVICES: '3h_services',
@@ -28,23 +26,38 @@
     };
 
     // ============================================
-    // UTILITY: SHA-256 HASH
+    // UTILITIES: HTML ESCAPE & AUTHENTICATED FETCH
     // ============================================
-    async function hashPassword(password) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(password);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
-    async function getStoredHash() {
-        let hash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH);
-        if (!hash) {
-            hash = await hashPassword(DEFAULT_PASSWORD);
-            localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, hash);
+    function promptAdminLogin(message) {
+        const panel = document.getElementById('adminPanel');
+        if (panel) panel.classList.remove('active');
+        const modal = document.getElementById('passwordModal');
+        const errorEl = document.getElementById('modalError');
+        const input = document.getElementById('adminPasswordInput');
+        if (errorEl) errorEl.textContent = message || '';
+        if (modal) modal.classList.add('active');
+        if (input) setTimeout(() => input.focus(), 100);
+    }
+
+    async function adminFetch(url, options = {}) {
+        const res = await fetch(url, {
+            ...options,
+            credentials: 'same-origin'
+        });
+        if (res.status === 401) {
+            showToast('Admin session expired. Please log in again.', true);
+            promptAdminLogin('Session expired. Please log in again.');
         }
-        return hash;
+        return res;
     }
 
     // ============================================
@@ -234,6 +247,7 @@
     async function handlePasswordSubmit() {
         const input = document.getElementById('adminPasswordInput');
         const error = document.getElementById('modalError');
+        const submitBtn = document.getElementById('modalSubmit');
         const password = input.value.trim();
 
         if (!password) {
@@ -241,18 +255,35 @@
             return;
         }
 
-        const hash = await hashPassword(password);
-        const storedHash = await getStoredHash();
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Verifying...';
+        error.textContent = '';
 
-        if (hash === storedHash) {
-            document.getElementById('passwordModal').classList.remove('active');
-            input.value = '';
-            error.textContent = '';
-            openAdminPanel();
-        } else {
-            error.textContent = 'Incorrect password';
-            input.value = '';
-            input.focus();
+        try {
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && data.authenticated) {
+                document.getElementById('passwordModal').classList.remove('active');
+                input.value = '';
+                error.textContent = '';
+                openAdminPanel();
+            } else {
+                error.textContent = data.error || 'Incorrect password';
+                input.value = '';
+                input.focus();
+            }
+        } catch (err) {
+            error.textContent = 'Unable to connect to server';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
         }
     }
 
@@ -268,6 +299,7 @@
                 <h1>Admin Panel</h1>
                 <div class="admin-header-actions">
                     <button class="btn-admin btn-admin-save" id="adminSave">💾 Save All</button>
+                    <button class="btn-admin btn-admin-close" id="adminLogout" style="background:rgba(255,255,255,0.08);">🔒 Logout</button>
                     <button class="btn-admin btn-admin-close" id="adminClose">✕ Close</button>
                 </div>
             </div>
@@ -411,8 +443,12 @@
                     <div class="admin-section">
                         <h3>Change Admin Password</h3>
                         <div class="admin-field">
+                            <label>Current Password</label>
+                            <input type="password" id="currentAdminPassword" placeholder="Enter current password">
+                        </div>
+                        <div class="admin-field">
                             <label>New Password</label>
-                            <input type="password" id="newAdminPassword" placeholder="Enter new password">
+                            <input type="password" id="newAdminPassword" placeholder="Enter new password (min 6 chars)">
                         </div>
                         <div class="admin-field">
                             <label>Confirm Password</label>
@@ -613,6 +649,16 @@ Mian Mahmood: 0321-6699123</textarea>
             overlay.classList.remove('active');
         });
 
+        document.getElementById('adminLogout').addEventListener('click', async () => {
+            try {
+                await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+            } catch (e) {
+                // ignore network error on logout
+            }
+            overlay.classList.remove('active');
+            showToast('Logged out of admin panel');
+        });
+
         // Save
         // Jobs Handlers
         document.getElementById('createJobBtn').addEventListener('click', async () => {
@@ -621,7 +667,7 @@ Mian Mahmood: 0321-6699123</textarea>
             if (!title || !desc) return showToast('Please enter title and description', true);
             
             try {
-                const res = await fetch('/api/jobs', {
+                const res = await adminFetch('/api/jobs', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ title, description: desc })
@@ -633,7 +679,7 @@ Mian Mahmood: 0321-6699123</textarea>
                     fetchAdminJobs();
                     // Refetch applications as jobs have changed
                     fetchAdminApplications();
-                } else {
+                } else if (res.status !== 401) {
                     showToast('Failed to create job', true);
                 }
             } catch(e) {
@@ -661,7 +707,7 @@ Mian Mahmood: 0321-6699123</textarea>
             const applicationIds = Array.from(checkedBoxes).map(cb => cb.value);
 
             try {
-                const res = await fetch('/api/applications/bulk-delete', { 
+                const res = await adminFetch('/api/applications/bulk-delete', { 
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ applicationIds })
@@ -669,7 +715,7 @@ Mian Mahmood: 0321-6699123</textarea>
                 if (res.ok) {
                     showToast('Selected applications deleted successfully!');
                     fetchAdminApplications();
-                } else {
+                } else if (res.status !== 401) {
                     showToast('Failed to delete applications', true);
                 }
             } catch(e) {
@@ -713,7 +759,7 @@ Mian Mahmood: 0321-6699123</textarea>
             btn.disabled = true;
 
             try {
-                const res = await fetch('/api/send-interview-email', {
+                const res = await adminFetch('/api/send-interview-email', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ applicationIds, date, time, numbers })
@@ -725,8 +771,8 @@ Mian Mahmood: 0321-6699123</textarea>
                     emailModalOverlay.style.display = 'none';
                     // Uncheck boxes
                     checkedBoxes.forEach(cb => cb.checked = false);
-                } else {
-                    const err = await res.json();
+                } else if (res.status !== 401) {
+                    const err = await res.json().catch(() => ({}));
                     showToast(err.error || 'Failed to send emails', true);
                 }
             } catch(e) {
@@ -760,7 +806,7 @@ Mian Mahmood: 0321-6699123</textarea>
             btn.disabled = true;
 
             try {
-                const res = await fetch('/api/send-custom-email', {
+                const res = await adminFetch('/api/send-custom-email', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, subject, body })
@@ -770,8 +816,8 @@ Mian Mahmood: 0321-6699123</textarea>
                     showToast('Custom mail sent successfully!');
                     customMailModal.style.display = 'none';
                     emailModalOverlay.style.display = 'none';
-                } else {
-                    const err = await res.json();
+                } else if (res.status !== 401) {
+                    const err = await res.json().catch(() => ({}));
                     showToast(err.error || 'Failed to send email', true);
                 }
             } catch(e) {
@@ -897,12 +943,12 @@ Mian Mahmood: 0321-6699123</textarea>
             const jobId = document.getElementById('appJobFilter').value;
             
             try {
-                const res = await fetch('/api/admin/chat', {
+                const res = await adminFetch('/api/admin/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ query, jobId })
                 });
-                const data = await res.json();
+                const data = await res.json().catch(() => ({}));
                 
                 chatWindow.removeChild(loadingMsg);
                 
@@ -1384,18 +1430,33 @@ Mian Mahmood: 0321-6699123</textarea>
     // CHANGE PASSWORD
     // ============================================
     async function changePassword() {
+        const currentPw = document.getElementById('currentAdminPassword').value;
         const newPw = document.getElementById('newAdminPassword').value;
         const confirmPw = document.getElementById('confirmAdminPassword').value;
 
+        if (!currentPw) { showToast('Enter your current password', true); return; }
         if (!newPw) { showToast('Enter a new password', true); return; }
         if (newPw !== confirmPw) { showToast('Passwords do not match', true); return; }
-        if (newPw.length < 4) { showToast('Password too short (min 4 chars)', true); return; }
+        if (newPw.length < 6) { showToast('Password too short (min 6 chars)', true); return; }
 
-        const hash = await hashPassword(newPw);
-        localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, hash);
-        document.getElementById('newAdminPassword').value = '';
-        document.getElementById('confirmAdminPassword').value = '';
-        showToast('Password updated!');
+        try {
+            const res = await adminFetch('/api/admin/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ currentPassword: currentPw, newPassword: newPw })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+                document.getElementById('currentAdminPassword').value = '';
+                document.getElementById('newAdminPassword').value = '';
+                document.getElementById('confirmAdminPassword').value = '';
+                showToast('Password updated!');
+            } else if (res.status !== 401) {
+                showToast(data.error || 'Failed to update password', true);
+            }
+        } catch (err) {
+            showToast('Error updating password', true);
+        }
     }
 
     // ============================================
@@ -1405,13 +1466,18 @@ Mian Mahmood: 0321-6699123</textarea>
         const trigger = document.getElementById('secret-trigger');
         if (!trigger) return;
 
-        trigger.addEventListener('click', (e) => {
+        trigger.addEventListener('click', async (e) => {
             e.preventDefault();
-            const modal = document.getElementById('passwordModal');
-            modal.classList.add('active');
-            setTimeout(() => {
-                document.getElementById('adminPasswordInput').focus();
-            }, 100);
+            try {
+                const res = await fetch('/api/admin/session', { credentials: 'same-origin' });
+                if (res.ok) {
+                    openAdminPanel();
+                    return;
+                }
+            } catch (err) {
+                // Fall back to password modal
+            }
+            promptAdminLogin('');
         });
     }
 
@@ -1434,10 +1500,10 @@ Mian Mahmood: 0321-6699123</textarea>
             container.innerHTML = jobs.map(j => `
                 <div style="background:var(--bg-primary); padding:15px; border-radius:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <h4 style="color:white; margin-bottom:5px;">${j.title}</h4>
+                        <h4 style="color:white; margin-bottom:5px;">${escapeHtml(j.title)}</h4>
                         <p style="color:var(--text-secondary); font-size:0.85rem;">${new Date(j.createdAt).toLocaleDateString()}</p>
                     </div>
-                    <button class="btn-admin btn-admin-close delete-job-btn" data-id="${j._id}">🗑️ Delete</button>
+                    <button class="btn-admin btn-admin-close delete-job-btn" data-id="${escapeHtml(j._id)}">🗑️ Delete</button>
                 </div>
             `).join('');
 
@@ -1445,8 +1511,13 @@ Mian Mahmood: 0321-6699123</textarea>
                 btn.addEventListener('click', async (e) => {
                     const id = e.target.dataset.id;
                     if(confirm('Delete this job?')) {
-                        await fetch('/api/jobs/' + id, { method: 'DELETE' });
-                        fetchAdminJobs();
+                        const delRes = await adminFetch('/api/jobs/' + encodeURIComponent(id), { method: 'DELETE' });
+                        if (delRes.ok) {
+                            showToast('Job deleted');
+                            fetchAdminJobs();
+                        } else if (delRes.status !== 401) {
+                            showToast('Failed to delete job', true);
+                        }
                     }
                 });
             });
@@ -1466,12 +1537,17 @@ Mian Mahmood: 0321-6699123</textarea>
         try {
             // Fetch apps and jobs in parallel
             const [appsRes, jobsRes] = await Promise.all([
-                fetch('/api/applications'),
+                adminFetch('/api/applications'),
                 fetch('/api/jobs')
             ]);
+
+            if (!appsRes.ok) {
+                container.innerHTML = '<p style="color:#ff6b6b;">Please log in as admin to view applications.</p>';
+                return;
+            }
             
             currentApplications = await appsRes.json();
-            currentJobs = await jobsRes.json();
+            currentJobs = jobsRes.ok ? await jobsRes.json() : [];
             
             // Populate filter dropdown
             const currentFilter = filterSelect.value;
@@ -1574,41 +1650,49 @@ Mian Mahmood: 0321-6699123</textarea>
 
         const listHtml = appsToRender.map((app, index) => {
             const isStarred = starredApps.includes(app._id);
+            const safeId = escapeHtml(app._id);
+            const safeName = escapeHtml(app.name);
+            const safeEmail = escapeHtml(app.email);
+            const safeJobTitle = escapeHtml(app.jobId ? app.jobId.title : 'Deleted Job');
+            const safePhone = escapeHtml(app.phone || 'N/A');
+            const safeAddress = escapeHtml(app.address || 'N/A');
+            const safeRationale = escapeHtml(app.aiRationale);
+            const safeAnswers = escapeHtml(app.answers);
             return `
             <div style="background:var(--bg-primary); padding:20px; border-radius:12px; border:1px solid #333; display: flex; gap: 15px;">
                 <div style="display: flex; flex-direction: column; align-items: center;">
-                    <input type="checkbox" class="app-checkbox" value="${app._id}" style="margin-top: 5px; transform: scale(1.5); cursor: pointer;" />
+                    <input type="checkbox" class="app-checkbox" value="${safeId}" style="margin-top: 5px; transform: scale(1.5); cursor: pointer;" />
                     <span style="margin-top: 15px; color: var(--text-secondary); font-weight: bold; font-size: 0.9rem;" title="Serial Number">#${index + 1}</span>
                 </div>
                 <div style="flex: 1;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                         <div>
                             <div style="display:flex; align-items:center; gap: 10px; margin-bottom:5px;">
-                                <h3 style="color:var(--primary-color); margin:0;">${app.name}</h3>
-                                <button class="btn custom-mail-btn" data-email="${app.email}" data-name="${app.name}" style="background:transparent; color:#3b82f6; border:1px solid #3b82f6; padding:2px 8px; border-radius:4px; font-size:0.8rem; cursor:pointer;" title="Mail ${app.name}">📧 Mail</button>
-                                <button class="star-btn" data-id="${app._id}" style="background:transparent; border:none; cursor:pointer; font-size:1.4rem; padding:0; color:${isStarred ? '#fbbf24' : '#4b5563'}; line-height: 1;" title="${isStarred ? 'Remove from favorites' : 'Mark as favorite'}">${isStarred ? '★' : '☆'}</button>
+                                <h3 style="color:var(--primary-color); margin:0;">${safeName}</h3>
+                                <button class="btn custom-mail-btn" data-email="${safeEmail}" data-name="${safeName}" style="background:transparent; color:#3b82f6; border:1px solid #3b82f6; padding:2px 8px; border-radius:4px; font-size:0.8rem; cursor:pointer;" title="Mail ${safeName}">📧 Mail</button>
+                                <button class="star-btn" data-id="${safeId}" style="background:transparent; border:none; cursor:pointer; font-size:1.4rem; padding:0; color:${isStarred ? '#fbbf24' : '#4b5563'}; line-height: 1;" title="${isStarred ? 'Remove from favorites' : 'Mark as favorite'}">${isStarred ? '★' : '☆'}</button>
                             </div>
-                            <p style="color:sandybrown; font-size:0.9rem; margin-bottom:5px;">${app.email} | Applied for: <strong>${app.jobId ? app.jobId.title : 'Deleted Job'}</strong></p>
-                            <p style="color:sandybrown; font-size:0.85rem; margin-bottom:10px;">📞 ${app.phone || 'N/A'} | 📍 ${app.address || 'N/A'} | 🕒 ${app.createdAt ? new Date(app.createdAt).toLocaleDateString() + ' ' + new Date(app.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'N/A'}</p>
-                            <a href="/api/applications/${app._id}/resume" target="_blank" class="btn" style="background:#3b82f6; color:white; padding:5px 12px; border-radius:6px; font-size:0.85rem; text-decoration:none; display:inline-block;">📄 View CV</a>
+                            <p style="color:sandybrown; font-size:0.9rem; margin-bottom:5px;">${safeEmail} | Applied for: <strong>${safeJobTitle}</strong></p>
+                            <p style="color:sandybrown; font-size:0.85rem; margin-bottom:10px;">📞 ${safePhone} | 📍 ${safeAddress} | 🕒 ${app.createdAt ? new Date(app.createdAt).toLocaleDateString() + ' ' + new Date(app.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'N/A'}</p>
+                            <a href="/api/applications/${encodeURIComponent(app._id)}/resume" target="_blank" class="btn" style="background:#3b82f6; color:white; padding:5px 12px; border-radius:6px; font-size:0.85rem; text-decoration:none; display:inline-block;">📄 View CV</a>
                             ${(app.aiRationale && (app.aiRationale.startsWith('AI evaluation failed') || app.aiRationale.startsWith('AI evaluation paused'))) ? 
-                                `<button class="retry-ai-btn btn" data-id="${app._id}" style="background:#8b5cf6; color:white; padding:5px 12px; border-radius:6px; font-size:0.85rem; border:none; cursor:pointer; margin-left:10px;">🔄 Retry AI</button>` : ''}
+                                `<button class="retry-ai-btn btn" data-id="${safeId}" style="background:#8b5cf6; color:white; padding:5px 12px; border-radius:6px; font-size:0.85rem; border:none; cursor:pointer; margin-left:10px;">🔄 Retry AI</button>` : ''}
                         </div>
                         <div style="background:${app.aiScore >= 80 ? '#4ade8020' : (app.aiScore >= 50 ? '#facc1520' : '#f8717120')}; 
                                     color:${app.aiScore >= 80 ? '#4ade80' : (app.aiScore >= 50 ? '#facc15' : '#f87171')};
                                     padding: 8px 15px; border-radius: 20px; font-weight:bold; font-size: 1.2rem;">
-                            AI Score: ${app.aiScore}/100
+                            AI Score: ${Number(app.aiScore) || 0}/100
                         </div>
                     </div>
                     
                     <div style="margin-top: 15px; background:var(--bg-tertiary); padding:15px; border-radius:8px;">
                         <h4 style="color:white; margin-bottom:10px; font-size:0.9rem;">AI Rationale</h4>
-                        <p style="color:sandybrown; line-height:1.5;">${app.aiRationale}</p>
+                        <p style="color:sandybrown; line-height:1.5;">${safeRationale}</p>
                     </div>
 
                     <div style="margin-top: 15px; background:var(--bg-tertiary); padding:15px; border-radius:8px;">
                         <h4 style="color:white; margin-bottom:10px; font-size:0.9rem;">Custom Answers</h4>
-                        <p style="color:sandybrown; line-height:1.5; white-space:pre-wrap;">${app.answers}</p>
+                        <p style="color:sandybrown; line-height:1.5; white-space:pre-wrap;">${safeAnswers}</p>
                     </div>
                 </div>
             </div>
@@ -1655,13 +1739,16 @@ Mian Mahmood: 0321-6699123</textarea>
                 e.target.disabled = true;
                 
                 try {
-                    const res = await fetch(`/api/applications/${appId}/evaluate`, { method: 'POST' });
+                    const res = await adminFetch(`/api/applications/${encodeURIComponent(appId)}/evaluate`, { method: 'POST' });
                     if (res.ok) {
                         showToast('AI Evaluation completed successfully!');
                         fetchAdminApplications(); // Refetch to update UI
-                    } else {
-                        const err = await res.json();
+                    } else if (res.status !== 401) {
+                        const err = await res.json().catch(() => ({}));
                         showToast(err.error || 'AI Evaluation failed', true);
+                        e.target.innerHTML = originalText;
+                        e.target.disabled = false;
+                    } else {
                         e.target.innerHTML = originalText;
                         e.target.disabled = false;
                     }
