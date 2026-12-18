@@ -116,23 +116,25 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Form submission
+// Form submission: open WhatsApp with the enquiry filled in
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
-        // Add success animation
+        const get = (n) => (contactForm.querySelector('[name="' + n + '"]') || {}).value || '';
+        const lines = [
+            'Assalam o Alaikum 3H Group,',
+            'Name: ' + get('name'),
+            'Phone: ' + get('phone'),
+            'Plot: ' + get('area'),
+            'Project: ' + get('message')
+        ];
+        const number = contactForm.getAttribute('data-whatsapp') || '923003399061';
+        window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
         const button = contactForm.querySelector('.btn');
         const originalText = button.textContent;
-        button.textContent = 'Message Sent!';
-        button.style.background = '#4CAF50';
-        
-        setTimeout(() => {
-            button.textContent = originalText;
-            button.style.background = '';
-            contactForm.reset();
-        }, 3000);
+        button.textContent = 'Opening WhatsApp...';
+        setTimeout(() => { button.textContent = originalText; }, 3000);
     });
 }
 
