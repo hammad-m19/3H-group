@@ -124,7 +124,9 @@ async function fetchJobs() {
     const container = document.getElementById('jobs-container');
     try {
         const res = await fetch('/api/jobs');
+        if (!res.ok) throw new Error('jobs ' + res.status);
         const jobs = await res.json();
+        if (!Array.isArray(jobs)) throw new Error('jobs format');
         window.allJobs = jobs;
         
         container.innerHTML = '';
@@ -149,7 +151,9 @@ async function fetchJobs() {
             container.appendChild(card);
         });
     } catch (err) {
-        container.innerHTML = '<p style="text-align:center; color: #f87171;">Failed to load jobs.</p>';
+        container.innerHTML = '<div class="jobs-fallback"><p>See our open jobs and apply on the main careers page.</p>' +
+            '<a class="btn btn-primary" href="https://www.3hgrouppk.com/careers.html">Open jobs and apply</a>' +
+            '<p>Or send your CV on WhatsApp: <a href="https://wa.me/923003399061?text=' + encodeURIComponent('Assalam o Alaikum 3H Group, I want to apply for a job. I am sending my CV.') + '" target="_blank" rel="noopener">+92 300 3399061</a></p></div>';
     }
 }
 

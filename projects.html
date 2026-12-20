@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="admin.css">
     <link rel="stylesheet" href="seo.css">
+    <link rel="stylesheet" href="features.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -64,11 +65,11 @@
     </nav>
 
     <!-- Projects Header -->
-    <section class="projects-header">
+    <section class="projects-header photo-hero" style="--bg:url('images/rips-brand-lounge.jpg')">
         <div class="container">
             <div class="projects-header-content">
                 <h1 class="projects-main-title">Our Construction Projects</h1>
-                <p class="projects-subtitle">A selection of the 170+ houses, commercial and institutional buildings 3H Group has built in Lahore and Punjab</p>
+                <p class="projects-subtitle">A selection of the 170+ houses, commercial and institutional buildings 3H Group has built in Lahore and Punjab. Tap any project to see its photos.</p>
             </div>
         </div>
     </section>
@@ -76,121 +77,27 @@
     <!-- All Projects Section -->
     <section class="all-projects">
         <div class="container">
-            <div class="projects-filter">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="residential">Residential</button>
-                <button class="filter-btn" data-filter="commercial">Commercial</button>
-                <button class="filter-btn" data-filter="development">Development</button>
-            </div>
-            <div class="all-projects-grid">
-                <div class="project-card" data-category="residential">
-                    <div class="project-image" style="background-image: url('images/dream-housing-society.jpg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Dream Housing Society</h3>
-                            <p>Modern residential development with premium amenities</p>
-                            <span class="project-category">Residential</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="commercial">
-                    <div class="project-image" style="background-image: url('images/hyder.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>HYDER Bikes Showroom</h3>
-                            <p>Bike showroom with modern design and efficient layout</p>
-                            <span class="project-category">Commercial</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="development">
-                    <div class="project-image" style="background-image: url('images/uol.jpg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>University of Faisalabad</h3>
-                            <p>University campus with modern infrastructure</p>
-                            <span class="project-category">Development</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="residential">
-                    <div class="project-image" style="background-image: url('images/135.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Luxury Villa Estate</h3>
-                            <p>Premium residential development</p>
-                            <span class="project-category">Residential</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="commercial">
-                    <div class="project-image" style="background-image: url('images/younas.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>YOUNAS PHARMACY</h3>
-                            <p>Pharmacy with modern design and efficient layout</p>
-                            <span class="project-category">Commercial</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="residential">
-                    <div class="project-image" style="background-image: url('images/185.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Residential </h3>
-                            <p>Contemporary multi-family housing</p>
-                            <span class="project-category">Residential</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="development">
-                    <div class="project-image" style="background-image: url('images/pharmacy.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Medical Laboratory</h3>
-                            <p>Medical laboratory with modern design and efficient layout</p>
-                            <span class="project-category">Development</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="commercial">
-                    <div class="project-image" style="background-image: url('images/rips.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>College of Pharmacy</h3>
-                            <p>College of Pharmacy with modern design and efficient layout</p>
-                            <span class="project-category">Commercial</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="residential">
-                    <div class="project-image" style="background-image: url('images/dha.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Gated Community</h3>
-                            <p>Secure residential neighborhood</p>
-                            <span class="project-category">Residential</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="development">
-                    <div class="project-image" style="background-image: url('images/lib.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Library</h3>
-                            <p>Library with modern design and efficient layout</p>
-                            <span class="project-category">Development</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="commercial">
-                    <div class="project-image" style="background-image: url('images/rip.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>RIPS College</h3>
-                            <p>College with modern design and efficient layout</p>
-                            <span class="project-category">Commercial</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="residential">
-                    <div class="project-image" style="background-image: url('images/comp-lab.jpeg'); background-size: cover; background-position: center;">
-                        <div class="project-overlay">
-                            <h3>Computer Lab</h3>
-                            <p>Computer Lab with modern design and efficient layout</p>
-                            <span class="project-category">Development</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="fp-filter" role="group" aria-label="Filter projects"><button class="filter-btn active" data-filter="all" aria-pressed="true">All projects</button><button class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial</button><button class="filter-btn" data-filter="education" aria-pressed="false">Education</button><button class="filter-btn" data-filter="residential" aria-pressed="false">Homes</button><button class="filter-btn" data-filter="interiors" aria-pressed="false">Interiors</button><button class="filter-btn" data-filter="ongoing" aria-pressed="false">Under construction</button><button class="filter-btn" data-filter="design" aria-pressed="false">3D design</button></div>
+            <div class="fp-grid">
+                <div role="button" tabindex="0" class="fp-card" data-cat="commercial ongoing" data-title="WEMS Heights, Plaza 44-D OPF Society" data-desc="7 storey commercial plaza in OPF Society, Lahore. Structure work is in progress, floor by floor." data-gallery="images/wems-heights-3h-signboard.jpg|images/plaza-44d-opf-structure.jpg|images/wems-heights-structure.jpg|images/plaza-44d-opf-site.jpg" aria-label="View photos: WEMS Heights, Plaza 44-D OPF Society"><img src="images/wems-heights-3h-signboard.jpg" alt="WEMS Heights, Plaza 44-D OPF Society by 3H Group" loading="lazy" width="640" height="480"><span class="fp-badge">Under construction</span><span class="fp-count">4 photos</span><div class="fp-body"><h3>WEMS Heights, Plaza 44-D OPF Society</h3><p>7 storey commercial plaza in OPF Society, Lahore. Structure work is in progress, floor by floor.</p><span class="fp-tags"><span class="fp-tag">Commercial</span><span class="fp-tag">7 storeys</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="education commercial" data-title="University of Faisalabad plaza, Lahore campus" data-desc="Built the campus plaza (now Green International University) and fitted out its science labs." data-gallery="images/uol.jpg|images/uof-microbiology-lab.jpg|images/uof-anatomy-lab.jpg" aria-label="View photos: University of Faisalabad plaza, Lahore campus"><img src="images/uol.jpg" alt="University of Faisalabad plaza, Lahore campus by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">3 photos</span><div class="fp-body"><h3>University of Faisalabad plaza, Lahore campus</h3><p>Built the campus plaza (now Green International University) and fitted out its science labs.</p><span class="fp-tags"><span class="fp-tag">Education</span><span class="fp-tag">Campus</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="education interiors" data-title="Radiant Institute of Professional Studies" data-desc="College in Sheikhupura: campus building, brand lounge, seminar room, labs and lecture halls." data-gallery="images/rips-brand-lounge.jpg|images/rips-dome-chandelier.jpg|images/rips-seminar-room.jpg|images/rips-science-lab.jpg|images/rips-computer-lab.jpg|images/rips-lecture-hall.jpg|images/rips.jpeg|images/rip.jpeg" aria-label="View photos: Radiant Institute of Professional Studies"><img src="images/rips-brand-lounge.jpg" alt="Radiant Institute of Professional Studies by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">8 photos</span><div class="fp-body"><h3>Radiant Institute of Professional Studies</h3><p>College in Sheikhupura: campus building, brand lounge, seminar room, labs and lecture halls.</p><span class="fp-tags"><span class="fp-tag">Education</span><span class="fp-tag">College</span><span class="fp-tag">Sheikhupura</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential" data-title="1.5 kanal house, Valencia" data-desc="Modern house in Valencia Town, Lahore, with stone and wood facade, lighting and landscaping." data-gallery="images/valencia-house-night.jpg|images/valencia-house-day.jpg|images/valencia-house-front.jpg" aria-label="View photos: 1.5 kanal house, Valencia"><img src="images/valencia-house-night.jpg" alt="1.5 kanal house, Valencia by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">3 photos</span><div class="fp-body"><h3>1.5 kanal house, Valencia</h3><p>Modern house in Valencia Town, Lahore, with stone and wood facade, lighting and landscaping.</p><span class="fp-tags"><span class="fp-tag">House</span><span class="fp-tag">1.5 kanal</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="commercial interiors" data-title="Hyder Bikes showroom" data-desc="Showroom on Khayaban e Jinnah Road, Lahore: feature lighting, display walls and customer lounge." data-gallery="images/hyder-bikes-showroom-lighting.jpg|images/hyder-bikes-showroom-lounge.jpg|images/hyder.jpeg" aria-label="View photos: Hyder Bikes showroom"><img src="images/hyder-bikes-showroom-lighting.jpg" alt="Hyder Bikes showroom by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">3 photos</span><div class="fp-body"><h3>Hyder Bikes showroom</h3><p>Showroom on Khayaban e Jinnah Road, Lahore: feature lighting, display walls and customer lounge.</p><span class="fp-tags"><span class="fp-tag">Retail</span><span class="fp-tag">Showroom</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential" data-title="Dream Housing Society" data-desc="Main gate with fountain and feature wall, guard house and front roads, plus 50 double storey houses." data-gallery="images/dream-housing-gate-fountain.jpg|images/dream-housing-feature-wall.jpg|images/dream-housing-guard-house.jpg|images/dream-housing-society.jpg|images/dream-signature-apartments.jpg" aria-label="View photos: Dream Housing Society"><img src="images/dream-housing-gate-fountain.jpg" alt="Dream Housing Society by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">5 photos</span><div class="fp-body"><h3>Dream Housing Society</h3><p>Main gate with fountain and feature wall, guard house and front roads, plus 50 double storey houses.</p><span class="fp-tags"><span class="fp-tag">Housing</span><span class="fp-tag">Gate and roads</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="commercial interiors" data-title="Ndure head office" data-desc="Revamp and renovation of the Ndure head office in Lahore, from the lounge to the work floors." data-gallery="images/ndure-head-office-lounge.jpg|images/ndure-head-office-workspace.jpg" aria-label="View photos: Ndure head office"><img src="images/ndure-head-office-lounge.jpg" alt="Ndure head office by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">2 photos</span><div class="fp-body"><h3>Ndure head office</h3><p>Revamp and renovation of the Ndure head office in Lahore, from the lounge to the work floors.</p><span class="fp-tags"><span class="fp-tag">Office</span><span class="fp-tag">Revamp</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential interiors" data-title="Modern house, Wapda Town" data-desc="Complete house in Wapda Town, Lahore, from structure to finishing: facade, living rooms and staircase." data-gallery="images/wapda-town-house-exterior.jpg|images/wapda-town-house-evening.jpg|images/wapda-town-house-living-room.jpg|images/wapda-town-house-staircase.jpg" aria-label="View photos: Modern house, Wapda Town"><img src="images/wapda-town-house-exterior.jpg" alt="Modern house, Wapda Town by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">4 photos</span><div class="fp-body"><h3>Modern house, Wapda Town</h3><p>Complete house in Wapda Town, Lahore, from structure to finishing: facade, living rooms and staircase.</p><span class="fp-tags"><span class="fp-tag">House</span><span class="fp-tag">Finishing</span><span class="fp-tag">Wapda Town</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="commercial ongoing" data-title="Mullein Pharma factory" data-desc="Pharmaceutical factory under construction in Sheikhupura. Roof slab and structure work in progress." data-gallery="images/mullein-pharma-site.jpg" aria-label="View photos: Mullein Pharma factory"><img src="images/mullein-pharma-site.jpg" alt="Mullein Pharma factory by 3H Group" loading="lazy" width="640" height="480"><span class="fp-badge">Under construction</span><div class="fp-body"><h3>Mullein Pharma factory</h3><p>Pharmaceutical factory under construction in Sheikhupura. Roof slab and structure work in progress.</p><span class="fp-tags"><span class="fp-tag">Industrial</span><span class="fp-tag">Factory</span><span class="fp-tag">Sheikhupura</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="commercial interiors" data-title="Tactic Global call center" data-desc="Call center built in Lahore: open work floor, glass cabins, ceilings and carpet." data-gallery="images/tactic-global-office.jpg|images/tactic-global-floor.jpg" aria-label="View photos: Tactic Global call center"><img src="images/tactic-global-office.jpg" alt="Tactic Global call center by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">2 photos</span><div class="fp-body"><h3>Tactic Global call center</h3><p>Call center built in Lahore: open work floor, glass cabins, ceilings and carpet.</p><span class="fp-tags"><span class="fp-tag">Office</span><span class="fp-tag">Call center</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="commercial interiors" data-title="Younas Pharmacy" data-desc="Pharmacy built in Shahdara, Lahore, with brand wall, counters and full shelving." data-gallery="images/younas-pharmacy-brand-wall.jpg|images/younas-pharmacy-interior.jpg|images/younas.jpeg" aria-label="View photos: Younas Pharmacy"><img src="images/younas-pharmacy-brand-wall.jpg" alt="Younas Pharmacy by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">3 photos</span><div class="fp-body"><h3>Younas Pharmacy</h3><p>Pharmacy built in Shahdara, Lahore, with brand wall, counters and full shelving.</p><span class="fp-tags"><span class="fp-tag">Retail</span><span class="fp-tag">Pharmacy</span><span class="fp-tag">Shahdara</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential" data-title="1 kanal house, Wapda Town" data-desc="Modern 1 kanal house in Wapda Town, Lahore, close to our office." data-gallery="images/wapda-town-modern-house.jpg" aria-label="View photos: 1 kanal house, Wapda Town"><img src="images/wapda-town-modern-house.jpg" alt="1 kanal house, Wapda Town by 3H Group" loading="lazy" width="640" height="480"><div class="fp-body"><h3>1 kanal house, Wapda Town</h3><p>Modern 1 kanal house in Wapda Town, Lahore, close to our office.</p><span class="fp-tags"><span class="fp-tag">House</span><span class="fp-tag">1 kanal</span><span class="fp-tag">Wapda Town</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential interiors" data-title="5 marla house, Wapda Town (built by 3H)" data-desc="Our own 5 marla house, built and sold by 3H Group: marble floors, modern kitchen and staircase." data-gallery="images/own-5-marla-house-front.jpg|images/own-5-marla-house-entrance.jpg|images/own-5-marla-house-kitchen.jpg" aria-label="View photos: 5 marla house, Wapda Town (built by 3H)"><img src="images/own-5-marla-house-front.jpg" alt="5 marla house, Wapda Town (built by 3H) by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">3 photos</span><div class="fp-body"><h3>5 marla house, Wapda Town (built by 3H)</h3><p>Our own 5 marla house, built and sold by 3H Group: marble floors, modern kitchen and staircase.</p><span class="fp-tags"><span class="fp-tag">House</span><span class="fp-tag">5 marla</span><span class="fp-tag">Built and sold</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential" data-title="2.5 marla corner house, Sheraz Town (built by 3H)" data-desc="Compact corner house built and sold by 3H Group in Sheraz Town, Lahore." data-gallery="images/sheraz-town-house-exterior.jpg|images/sheraz-town-house-kitchen.jpg" aria-label="View photos: 2.5 marla corner house, Sheraz Town (built by 3H)"><img src="images/sheraz-town-house-exterior.jpg" alt="2.5 marla corner house, Sheraz Town (built by 3H) by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">2 photos</span><div class="fp-body"><h3>2.5 marla corner house, Sheraz Town (built by 3H)</h3><p>Compact corner house built and sold by 3H Group in Sheraz Town, Lahore.</p><span class="fp-tags"><span class="fp-tag">House</span><span class="fp-tag">2.5 marla</span><span class="fp-tag">Built and sold</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential" data-title="Mazhar Flats" data-desc="Small apartment building in Lahore, finished with kitchens, tiles and wooden doors." data-gallery="images/mazhar-flats-exterior.jpg|images/mazhar-flats-kitchen.jpg" aria-label="View photos: Mazhar Flats"><img src="images/mazhar-flats-exterior.jpg" alt="Mazhar Flats by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">2 photos</span><div class="fp-body"><h3>Mazhar Flats</h3><p>Small apartment building in Lahore, finished with kitchens, tiles and wooden doors.</p><span class="fp-tags"><span class="fp-tag">Apartments</span><span class="fp-tag">Lahore</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="education" data-title="Rehmat School, Wapda Town" data-desc="1 kanal free school for children in need, built by 3H Group in Wapda Town." data-gallery="images/rehmat-school-construction.jpg" aria-label="View photos: Rehmat School, Wapda Town"><img src="images/rehmat-school-construction.jpg" alt="Rehmat School, Wapda Town by 3H Group" loading="lazy" width="640" height="480"><div class="fp-body"><h3>Rehmat School, Wapda Town</h3><p>1 kanal free school for children in need, built by 3H Group in Wapda Town.</p><span class="fp-tags"><span class="fp-tag">Free school</span><span class="fp-tag">Education</span><span class="fp-tag">Wapda Town</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="residential ongoing" data-title="House in Allama Iqbal Town, Khanewal" data-desc="New house started in October 2026, from layout marking on site." data-gallery="images/khanewal-house-layout.jpg" aria-label="View photos: House in Allama Iqbal Town, Khanewal"><img src="images/khanewal-house-layout.jpg" alt="House in Allama Iqbal Town, Khanewal by 3H Group" loading="lazy" width="640" height="480"><span class="fp-badge">Under construction</span><div class="fp-body"><h3>House in Allama Iqbal Town, Khanewal</h3><p>New house started in October 2026, from layout marking on site.</p><span class="fp-tags"><span class="fp-tag">House</span><span class="fp-tag">Khanewal</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="education interiors" data-title="Labs and library fit outs" data-desc="Computer lab, library and science lab fit outs for education clients." data-gallery="images/comp-lab.jpeg|images/lib.jpeg|images/pharmacy.jpeg" aria-label="View photos: Labs and library fit outs"><img src="images/comp-lab.jpeg" alt="Labs and library fit outs by 3H Group" loading="lazy" width="640" height="480"><span class="fp-count">3 photos</span><div class="fp-body"><h3>Labs and library fit outs</h3><p>Computer lab, library and science lab fit outs for education clients.</p><span class="fp-tags"><span class="fp-tag">Education</span><span class="fp-tag">Fit out</span></span></div></div>
+                <div role="button" tabindex="0" class="fp-card" data-cat="design" data-title="3D front elevation designs" data-desc="House elevations by our in house architect. A free 3D elevation comes with our drawing consultancy." data-gallery="images/3d-elevation-modern-1.jpg|images/3d-elevation-modern-2.jpg|images/135.jpeg|images/185.jpeg|images/dha.jpeg" aria-label="View photos: 3D front elevation designs"><img src="images/3d-elevation-modern-1.jpg" alt="3D front elevation designs by 3H Group" loading="lazy" width="640" height="480"><span class="fp-badge">3D design</span><span class="fp-count">5 photos</span><div class="fp-body"><h3>3D front elevation designs</h3><p>House elevations by our in house architect. A free 3D elevation comes with our drawing consultancy.</p><span class="fp-tags"><span class="fp-tag">Design</span><span class="fp-tag">3D elevation</span></span></div></div>
             </div>
         </div>
     </section>
@@ -202,7 +109,12 @@
             <h3>Commercial and institutional</h3>
             <ul class="ticks">
                 <li><strong>University of Faisalabad plaza, Lahore campus.</strong> Construction of the campus plaza and fit out of its labs.</li>
-                <li><strong>Plaza 44-D, OPF Society, Lahore.</strong> 7 storey commercial plaza, under construction.</li>
+                <li><strong>WEMS Heights, Plaza 44-D, OPF Society, Lahore.</strong> 7 storey commercial plaza, under construction.</li>
+                <li><strong>Mullein Pharma factory, Sheikhupura.</strong> Pharmaceutical factory, under construction.</li>
+                <li><strong>Tactic Global call center, Lahore.</strong> Office construction and fit out.</li>
+                <li><strong>Ali Fatima Medical and Dental College, Lahore.</strong> Construction.</li>
+                <li><strong>Noor Intermediate College, Lahore.</strong> Construction.</li>
+                <li><strong>Carrefour, Lahore.</strong> Construction work.</li>
                 <li><strong>Commercial plaza, Thokar Niaz Baig, Lahore.</strong> Construction.</li>
                 <li><strong>Hyder Bikes showroom, Khayaban e Jinnah Road, Lahore.</strong> Showroom construction.</li>
                 <li><strong>Ndure head office, Lahore.</strong> Revamp and renovation.</li>
@@ -218,6 +130,7 @@
             <ul class="ticks">
                 <li><strong>Dream Housing Society, Lahore.</strong> Main gate, entrance and front roads, plus 50 double storey houses.</li>
                 <li><strong>Rehmat School, Wapda Town, Lahore.</strong> 1 kanal free school for children in need.</li>
+                <li><strong>Mazhar Flats, Lahore.</strong> Small apartment building.</li>
             </ul>
             <h3>Houses</h3>
             <ul class="ticks">
@@ -228,6 +141,8 @@
                 <li><strong>PCSIR Society and Ittehad Town, Lahore.</strong> 10 marla and 1 kanal houses.</li>
                 <li><strong>Audit and Accounts Society and Sheraz Town, Lahore.</strong> 8 marla and 2.5 marla houses built and sold by 3H Group.</li>
                 <li><strong>Madina Town, Faisalabad.</strong> 1 kanal house.</li>
+                <li><strong>Allama Iqbal Town, Khanewal.</strong> House under construction since October 2026.</li>
+                <li><strong>Al Kabir Town, Lahore.</strong> Houses under construction.</li>
                 <li><strong>Sharaqpur and Lahore.</strong> Farmhouses.</li>
             </ul>
             <p>See our <a href="services.html">services</a> and the <a href="areas-we-serve.html">areas we serve</a>.</p>
@@ -271,8 +186,8 @@
     </div>
 
     <script src="script.js"></script>
-    <script src="projects.js"></script>
-    <script src="admin.js"></script>
+    <script src="features.js" defer></script>
+        <script src="admin.js"></script>
 </body>
 </html>
 
