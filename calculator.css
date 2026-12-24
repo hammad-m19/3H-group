@@ -1,0 +1,31 @@
+/* Construction cost calculator (cost pages) */
+.calc { background: #fff; border: 1px solid #e3e6ef; border-radius: 16px; box-shadow: 0 10px 30px rgba(30,58,138,.08); padding: 24px; margin: 24px 0 30px; scroll-margin-top: 110px; }
+.calc h2 { margin-top: 0; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.calc legend, .calc .calc-label { font-weight: 700; color: var(--dark-gray); margin-bottom: 8px; padding: 0; display: block; }
+.calc-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.calc-opts label { position: relative; cursor: pointer; }
+.calc-opts input { position: absolute; opacity: 0; width: 100%; height: 100%; left: 0; top: 0; margin: 0; cursor: pointer; }
+.calc-opts span { display: block; border: 1px solid #c9cfdf; border-radius: 10px; padding: 10px 14px; font-size: .95rem; font-weight: 600; color: var(--dark-gray); background: #fff; }
+.calc-opts input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.calc-opts input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+.calc input[type="number"] { width: 100%; font: inherit; font-size: 1.05rem; padding: 11px 14px; border: 1px solid #c9cfdf; border-radius: 10px; box-sizing: border-box; color: var(--dark-gray); }
+.calc input[type="number"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.calc-hint { font-size: .88rem; margin: 6px 0 0; color: var(--text-gray) !important; line-height: 1.5 !important; }
+.calc-out { background: var(--blue); color: #fff; border-radius: 14px; padding: 24px; align-self: start; position: sticky; top: 100px; }
+.calc-out p { color: #fff !important; margin: 0; }
+.calc-total { font-size: 1.75rem; font-weight: 800; line-height: 1.25 !important; margin: 6px 0 4px !important; }
+.calc-lines { list-style: none; padding: 0; margin: 16px 0; border-top: 1px solid rgba(255,255,255,.25); }
+.calc-lines li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.25); color: #fff !important; font-size: .95rem; }
+.calc-lines b { text-align: right; }
+.calc-out .calc-wa { display: block; text-align: center; background: #127a3c; color: #fff; font-weight: 700; text-decoration: none; padding: 13px 16px; border-radius: 999px; margin: 14px 0 10px; }
+.calc-out .calc-wa:hover { background: #0e6430; }
+.calc-out .calc-small { font-size: .85rem; line-height: 1.55; opacity: .92; }
+.calc [hidden] { display: none !important; }
+@media (max-width: 768px) {
+  .calc { padding: 18px; }
+  .calc-grid { grid-template-columns: 1fr; gap: 8px; }
+  .calc-out { position: static; padding: 20px; }
+  .calc-total { font-size: 1.45rem; }
+}

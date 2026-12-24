@@ -13,13 +13,16 @@
     <link rel="canonical" href="https://www.3hgrouppk.com/careers.html">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="seo.css">
+    <link rel="stylesheet" href="features.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <meta name="theme-color" content="#1E3A8A">
     <style>
         .careers-section {
-            padding: 120px 0 80px;
-            min-height: 80vh;
+            padding: 64px 0 72px;
             background: var(--white);
         }
 
@@ -50,7 +53,7 @@
 
         .job-title {
             font-size: 1.6rem;
-            color: darkblue;
+            color: var(--blue);
             margin-bottom: 12px;
             font-weight: 700;
         }
@@ -103,7 +106,7 @@
             height: 100%;
             background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(6px);
-            z-index: 1000;
+            z-index: 2000;
             justify-content: center;
             align-items: center;
             opacity: 0;
@@ -249,37 +252,31 @@
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
+    <!-- nav -->
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class="navbar" aria-label="Main">
         <div class="nav-container">
-            <div class="logo-container">
-                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                    <div class="logo-h">
-                        <div class="h-left"></div>
-                        <div class="h-center"></div>
-                        <div class="h-right"></div>
-                    </div>
-                    <div class="logo-text">
-                        <span class="logo-3h">3H</span><span class="logo-group">GROUP</span>
-                        <span class="logo-subtitle">Construction Company</span>
-                    </div>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="index.html#services" class="nav-link">Services</a></li>
-                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
-                <li><a href="index.html#about" class="nav-link">About</a></li>
+            <a class="brand" href="index.html"><img src="images/favicon.svg" alt="" width="32" height="35"><span><b><i>3H</i> GROUP</b><small>Construction company, Lahore</small></span></a>
+            <ul class="nav-menu" id="menu">
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="construction-cost-lahore.html" class="nav-link">Cost</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="about-3h-group.html" class="nav-link">About</a></li>
+                <li><a href="areas-we-serve.html" class="nav-link">Areas</a></li>
+                <li><a href="careers.html" class="nav-link" aria-current="page">Careers</a></li>
                 <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-                <li><a href="careers.html" class="nav-link">Careers</a></li>
+                <li><a class="nav-call" href="tel:+923216699123">Call 0321 6699123</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
+    <!-- /nav -->
+    <span id="main"></span>
 
     <section class="page-hero photo-hero careers-hero" style="--bg:url('images/rips-seminar-room.jpg')">
         <div class="container narrow">
@@ -292,8 +289,8 @@
     <section class="careers-section">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Join Our Team</h2>
-                <p class="section-subtitle">We're always looking for talented individuals.</p>
+                <h2 class="section-title">Open positions</h2>
+                <p class="section-subtitle">Pick a role to read the details and apply online with your CV.</p>
             </div>
             <div id="jobs-container">
                 <p style="text-align:center; color: var(--text-secondary);">Loading open positions...</p>
@@ -385,25 +382,40 @@
         </div>
     </div>
 
+    <!-- footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <div class="logo-h-small">
-                        <div class="h-left-small"></div>
-                        <div class="h-center-small"></div>
-                        <div class="h-right-small"></div>
-                    </div>
-                    <div class="logo-text-small">
-                        <span class="logo-3h-small">3H</span><span class="logo-group-small">GROUP</span>
-                    </div>
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="index.html"><img src="images/favicon.svg" alt="" width="32" height="35"><span><b><i>3H</i> GROUP</b><small>Construction company, Lahore</small></span></a>
+                    <p>1st Floor, Plot 117, Block D2, Wapda Town Phase 1, Lahore 54770. Open every day, 9am to 7:30pm.</p>
                 </div>
-                <p><span id="secret-trigger">&copy;</span> 2026 3H Group Builders & Developers. All rights reserved.</p>
+                <div>
+                    <p class="footer-head">Services</p>
+                    <ul><li><a href="house-construction-lahore.html">House construction</a></li><li><a href="grey-structure-construction-lahore.html">Grey structure</a></li><li><a href="renovation-lahore.html">Renovation</a></li><li><a href="commercial-construction-lahore.html">Commercial construction</a></li><li><a href="naqsha-architectural-drawings-lahore.html">Naqsha and drawings</a></li></ul>
+                </div>
+                <div>
+                    <p class="footer-head">Company</p>
+                    <ul><li><a href="construction-cost-lahore.html">Construction cost</a></li><li><a href="ghar-banane-ka-kharcha-lahore.html">Ghar banane ka kharcha</a></li><li><a href="projects.html">Projects</a></li><li><a href="client-stories.html">Client stories</a></li><li><a href="blog.html">Blog</a></li><li><a href="about-3h-group.html">About 3H Group</a></li><li><a href="areas-we-serve.html">Areas we serve</a></li><li><a href="careers.html">Careers</a></li></ul>
+                </div>
+                <div>
+                    <p class="footer-head">Talk to us</p>
+                    <ul><li><a href="tel:+923216699123">Call the CEO: 0321 6699123</a></li><li><a href="https://wa.me/923003399061" target="_blank" rel="noopener">WhatsApp: 0300 3399061</a></li><li><a href="mailto:3hgroup.pk@gmail.com">3hgroup.pk@gmail.com</a></li><li><a href="https://www.google.com/maps?cid=3894340833291552456" target="_blank" rel="noopener">Google Maps</a></li><li><a href="https://www.instagram.com/3h.group/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/3hgroup.pk" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/company/3h-group-pk/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@3hgroup" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://whatsapp.com/channel/0029VbEZXn660eBmZn7nby2J" target="_blank" rel="noopener">WhatsApp Channel</a></li></ul>
+                </div>
             </div>
+            <p class="footer-copy"><span id="secret-trigger">&copy;</span> 2026 3H Group Builders and Developers. All rights reserved.</p>
         </div>
     </footer>
+    <!-- /footer -->
+
+    <div class="contact-float" role="group" aria-label="Quick contact">
+        <a class="float-btn float-call" href="tel:+923216699123">Call</a>
+        <a class="float-btn float-wa" href="https://wa.me/923003399061?text=Assalam%20o%20Alaikum%203H%20Group%2C%20I%20want%20to%20discuss%20a%20construction%20project." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="float-btn float-cost" href="construction-cost-lahore.html#calculator">Cost</a>
+    </div>
 
 
+    <script src="script.js" defer></script>
     <script src="careers.js"></script>
 </body>
 

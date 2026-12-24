@@ -1,0 +1,40 @@
+/* 3H Group blog (Dec 2026). Loads after styles.css and seo.css, before site.css */
+.bhero { padding-bottom: 26px; }
+.bmeta { font-size: .92rem; color: var(--text-gray); margin-top: 16px; }
+.bmeta a { color: var(--blue); }
+.barticle p, .barticle li { font-size: 1.06rem; }
+.barticle p { margin: 0 0 16px; }
+.barticle h2 { scroll-margin-top: 100px; }
+.barticle h3 { color: var(--blue); }
+.barticle a, .bsources li a { overflow-wrap: anywhere; text-underline-offset: 3px; }
+.barticle .answer { max-width: none; font-size: 1.12rem; line-height: 1.7; }
+.barticle .steps { padding-left: 24px; margin: 0 0 18px; }
+.barticle .steps li { margin-bottom: 10px; padding-left: 4px; }
+.barticle .ticks { margin: 0 0 18px; }
+.bfig { margin: 38px 0 0; }
+.bfig img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: var(--r, 6px); display: block; background: #eef0f6; }
+.bfig.bmain { margin: 22px 0 26px; }
+.bfig.bmain img { aspect-ratio: 16 / 9; }
+.bfig figcaption { font-size: .9rem; color: var(--text-gray); margin-top: 8px; line-height: 1.5; }
+.bfig + h2 { margin-top: 24px; }
+.btoc { background: var(--light-gray); border-radius: var(--r, 6px); padding: 18px 22px; margin: 0 0 24px; }
+.btoc p { font-weight: 700; margin: 0 0 8px; }
+.btoc ol { margin: 0; padding-left: 22px; }
+.btoc li { font-size: 1rem; line-height: 1.6; padding: 3px 0; }
+.bask { border: 1px solid var(--line, #d9dde6); border-radius: var(--r, 6px); padding: 20px 22px; margin: 36px 0 0; }
+.bask p { margin: 0; }
+.bsources ol { padding-left: 24px; margin: 12px 0 0; }
+.bsources li { margin-bottom: 8px; font-size: .98rem; }
+.bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 22px; margin: 18px 0 10px; }
+.page-body a.bcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line, #d9dde6); border-radius: var(--r, 6px); overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s; }
+.page-body a.bcard:hover, .page-body a.bcard:focus-visible { box-shadow: 0 10px 28px rgba(30,58,138,.14); }
+.bcard img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; display: block; background: #eef0f6; }
+.bcard-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+.btag { font-size: .85rem; font-weight: 600; color: var(--red); }
+.bcard-title { font-size: 1.15rem; line-height: 1.35; color: var(--blue); }
+.bcard-text { line-height: 1.6; color: var(--dark-gray); }
+.bcard .bmeta { margin-top: auto; padding-top: 6px; }
+@media (max-width: 768px) {
+  .rates th, .rates td { padding: 9px 10px; font-size: .95rem; }
+  .bask, .btoc { padding: 16px; }
+}
