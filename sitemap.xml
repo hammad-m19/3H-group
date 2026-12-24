@@ -62,17 +62,17 @@
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/renovation-lahore.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/commercial-construction-lahore.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/naqsha-architectural-drawings-lahore.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -177,7 +177,7 @@
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/construction-cost-lahore.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
@@ -325,5 +325,10 @@
     <image:image><image:loc>https://www.3hgrouppk.com/images/10-marla-staircase.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.3hgrouppk.com/images/10-marla-bathroom.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.3hgrouppk.com/images/10-marla-bedroom.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.3hgrouppk.com/plaza-construction-cost-lahore.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
   </url>
 </urlset>
