@@ -1,0 +1,16 @@
+/* Project detail pages */
+.facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: #e3e6ef; border: 1px solid #e3e6ef; border-radius: 14px; overflow: hidden; margin: 0 0 26px; }
+.facts div { background: #fff; padding: 14px 18px; }
+.facts dt { font-size: .85rem; color: var(--text-gray); }
+.facts dd { margin: 3px 0 0; font-weight: 700; color: var(--dark-gray); line-height: 1.4; }
+.shots { display: grid; gap: 18px; margin: 0 0 18px; }
+.shots.two { grid-template-columns: 1fr 1fr; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: #eef0f6; }
+.shots.one .shot img { aspect-ratio: 16 / 9; }
+.shot figcaption { font-size: .93rem; color: var(--text-gray); margin-top: 8px; line-height: 1.5; }
+.link-card p { margin: 0; font-size: .95rem; }
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; } .facts div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.shots.two .shot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.shots.two .shot:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .shots.two .shot:last-child:nth-child(odd) img { aspect-ratio: 4 / 3; } .shots.two { grid-template-columns: 1fr; } .shots.one .shot img { aspect-ratio: 4 / 3; } }
