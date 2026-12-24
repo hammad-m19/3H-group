@@ -292,3 +292,17 @@ p { text-wrap: pretty; }
   .all-projects { padding: 28px 0 48px; }
   .area-chips, .chips { justify-content: flex-start; }
 }
+.page-body p + p { margin-top: 14px; }
+.page-body ol { padding-left: 1.4em; margin: 14px 0; }
+.page-body ol li { margin-bottom: 8px; padding-left: 4px; }
+@media (max-width: 640px) {
+  .rates.stack thead { display: none; }
+  .rates.stack, .rates.stack tbody, .rates.stack tr, .rates.stack th, .rates.stack td, .rates.stack caption { display: block; }
+  .rates.stack caption { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .rates.stack tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .rates.stack tr:last-child { border-bottom: 0; }
+  .rates.stack tbody th, .rates.stack td { padding: 3px 0; border: 0; }
+  .rates.stack td { display: flex; justify-content: space-between; gap: 16px; }
+  .rates.stack td::before { content: attr(data-l); color: var(--text-gray); text-align: left; white-space: normal; }
+  .rates.stack td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+}
