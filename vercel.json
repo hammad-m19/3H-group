@@ -35,6 +35,10 @@
     {
       "src": "sitemap.xml",
       "use": "@vercel/static"
+    },
+    {
+      "src": "ba30177af2b9d812f4ab8c64175e5df7.txt",
+      "use": "@vercel/static"
     }
   ],
   "rewrites": [
