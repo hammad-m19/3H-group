@@ -72,12 +72,12 @@
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/naqsha-architectural-drawings-lahore.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/projects.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://www.3hgrouppk.com/images/uol.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.3hgrouppk.com/images/dream-housing-society.jpg</image:loc></image:image>
@@ -333,12 +333,20 @@
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/factory-construction-lahore.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.3hgrouppk.com/school-construction-lahore.html</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.3hgrouppk.com/project-mullein-pharma-factory-sheikhupura.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://www.3hgrouppk.com/images/mullein-factory-roof-steel.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.3hgrouppk.com/images/mullein-factory-3d-front.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.3hgrouppk.com/images/mullein-factory-slab-pour.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.3hgrouppk.com/images/mullein-pharma-site.jpg</image:loc></image:image>
   </url>
 </urlset>
