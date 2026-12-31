@@ -322,10 +322,10 @@ h1, h2, .section-title { font-stretch: 108%; letter-spacing: -.03em; }
 .m3 { width: 34px; height: 38px; flex: none; display: block; perspective: 220px; position: relative; }
 .m3 > span { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-10deg) rotateY(calc(var(--turn, 0deg) - 28deg)); }
 .m3 em { position: absolute; bottom: 0; height: 31px; width: var(--w); left: var(--x); transform-style: preserve-3d; transform-origin: 50% 100%; animation: m3up .9s var(--d, 0s) var(--ease) both; }
-.m3 em i { position: absolute; inset: 0; background: linear-gradient(var(--a), var(--b)); transform: rotateY(var(--k)) translateZ(calc(var(--w) / 2)); }
-.m3 em i::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: 7.6px; background: var(--t); clip-path: polygon(0 100%, 50% 0, 100% 100%); transform-origin: 50% 100%; transform: translateY(.4px) rotateX(var(--lean)); }
-.m3 em i:nth-child(1) { --k: 0deg; } .m3 em i:nth-child(2) { --k: 90deg; filter: brightness(.66); } .m3 em i:nth-child(3) { --k: 180deg; filter: brightness(.8); } .m3 em i:nth-child(4) { --k: 270deg; filter: brightness(1.16); }
-.m3 em.b { --w: 11px; --a: #3B74F2; --b: #1E3A8A; --t: #2A57C4; --lean: 46deg; } .m3 em.r { --w: 8px; --a: #FA4C66; --b: #D62B38; --t: #E63950; --lean: 32deg; }
+.m3 em i { position: absolute; inset: 0; transform-style: preserve-3d; background: linear-gradient(var(--s), var(--s)), linear-gradient(var(--a), var(--b)); transform: rotateY(var(--k)) translateZ(calc(var(--w) / 2)); }
+.m3 em i::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--sl); background: linear-gradient(var(--s), var(--s)), var(--t); clip-path: polygon(0 100%, 50% 0, 100% 100%); transform-origin: 50% 100%; transform: translateY(.3px) rotateX(var(--lean)); }
+.m3 em i:nth-child(1) { --k: 0deg; --s: transparent; } .m3 em i:nth-child(2) { --k: 90deg; --s: rgba(6,10,34,.42); } .m3 em i:nth-child(3) { --k: 180deg; --s: rgba(6,10,34,.24); } .m3 em i:nth-child(4) { --k: 270deg; --s: rgba(255,255,255,.12); }
+.m3 em.b { --w: 11px; --a: #3B74F2; --b: #1E3A8A; --t: #2A57C4; --lean: 36deg; --sl: 9.4px; } .m3 em.r { --w: 8px; --a: #FA4C66; --b: #D62B38; --t: #E63950; --lean: 28deg; --sl: 8.6px; }
 @keyframes m3up { from { transform: scaleY(0); } }
 .brand:hover .m3 > span { animation: m3spin 1.3s var(--ease); }
 @keyframes m3spin { to { transform: rotateX(-10deg) rotateY(calc(var(--turn, 0deg) + 332deg)); } }
