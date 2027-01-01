@@ -49,7 +49,8 @@
   document.querySelectorAll('.ba').forEach(function (b) {
     var r = b.querySelector('input'), own = false, set = function (v) { b.style.setProperty('--p', v + '%'); };
     r.step = 'any';
-    ['input', 'pointerdown', 'keydown'].forEach(function (n) { r.addEventListener(n, function () { own = true; set(r.value); }); });
+    var hint = document.createElement('span'); hint.className = 'ba-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'Slide to compare'; b.appendChild(hint);
+    ['input', 'pointerdown', 'keydown'].forEach(function (n) { r.addEventListener(n, function () { own = true; set(r.value); b.classList.add('used'); hint.classList.add('off'); }); });
     if (calm || !see) return;
     var o = new IntersectionObserver(function (e) {
       if (!e[0].isIntersecting) return;
@@ -66,25 +67,49 @@
     o.observe(b);
   });
 
-  // The 3H mark in 3D: header and footer
-  var marks = [];
+  // The 3H mark in 3D: header and footer. Drawn on one small canvas, so scrolling stays smooth.
+  var marks = [], ink = { b: ['#3B74F2', '#1E3A8A', '#2A57C4'], r: ['#FA4C66', '#D62B38', '#E63950'] }, shade = ['', 'rgba(6,10,34,.42)', 'rgba(6,10,34,.24)', 'rgba(255,255,255,.12)'];
+  var towers = [[5.5, 11, 'b', .1], [17, 8, 'r', 0], [28.5, 11, 'b', .2]];
+  var drawMark = function (c, deg, age) {
+    var g = c.getContext('2d'), q = c.width / 34, T = deg * Math.PI / 180, ct = Math.cos(T), st = Math.sin(T), cx = Math.cos(-.1745), sx = Math.sin(-.1745);
+    g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, 34, 38);
+    var at = function (x, y, z) { var X = x * ct + z * st, Z = z * ct - x * st, Y = y * cx - Z * sx, D = y * sx + Z * cx, k = 220 / (220 - D); return [17 + X * k, 19 + Y * k, D]; };
+    var face = function (p, fill, sh) {
+      var s = 0; p.forEach(function (a, i) { var b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; }); if (s <= 0) return;
+      g.beginPath(); p.forEach(function (a) { g.lineTo(a[0], a[1]); }); g.closePath(); g.fillStyle = fill; g.fill(); if (sh) { g.fillStyle = sh; g.fill(); }
+    };
+    towers.map(function (t) { return { t: t, d: at(t[0] - 17, 0, 0)[2] }; }).sort(function (a, b) { return a.d - b.d; }).forEach(function (o) {
+      var t = o.t, x = t[0] - 17, h = t[1] / 2, e = Math.max(.001, 1 - Math.pow(1 - Math.min(1, Math.max(0, (age - t[3]) / .8)), 4)), y0 = 19, y1 = 19 - 31 * e, y2 = y1 - 7.8 * e, body;
+      var c4 = [[-h, h], [h, h], [h, -h], [-h, -h]];
+      body = g.createLinearGradient(0, 19 + y1, 0, 38); body.addColorStop(0, ink[t[2]][0]); body.addColorStop(1, ink[t[2]][1]);
+      for (var k = 0; k < 4; k++) { var a = c4[k], b = c4[(k + 1) % 4]; face([at(x + a[0], y1, a[1]), at(x + b[0], y1, b[1]), at(x + b[0], y0, b[1]), at(x + a[0], y0, a[1])], body, shade[k]); face([at(x, y2, 0), at(x + b[0], y1, b[1]), at(x + a[0], y1, a[1])], ink[t[2]][2], shade[k]); }
+    });
+  };
   document.querySelectorAll('.brand img').forEach(function (img) {
-    var m = document.createElement('span'); m.className = 'm3'; m.setAttribute('aria-hidden', 'true');
-    var t = function (c, x, d) { return '<em class="' + c + '" style="--x:' + x + 'px;--d:' + d + 's"><i></i><i></i><i></i><i></i></em>'; };
-    m.innerHTML = '<span>' + t('b', 0, .1) + t('r', 13, 0) + t('b', 23, .2) + '</span>';
-    img.replaceWith(m); marks.push(m);
+    var c = document.createElement('canvas'), q = Math.min(3, Math.max(2, window.devicePixelRatio || 1)), m = { turn: 0 }, t0 = null, hov = null; c.className = 'm3'; c.setAttribute('aria-hidden', 'true'); c.width = 34 * q; c.height = 38 * q;
+    m.draw = function (age, more) { drawMark(c, m.turn - 28 + (more || 0), age === undefined ? 9 : age); };
+    img.replaceWith(c); marks.push(m);
+    if (calm) { m.draw(); return; }
+    requestAnimationFrame(function up(t) { if (t0 === null) t0 = t; var a = (t - t0) / 1000; m.draw(a); if (a < 1.1) requestAnimationFrame(up); });
+    c.parentNode.addEventListener('pointerenter', function () { if (hov !== null) return; requestAnimationFrame(function spin(t) { if (hov === null) hov = t; var k = Math.min(1, (t - hov) / 1100); m.draw(9, 360 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(spin); else hov = null; }); });
   });
 
   if (calm) return;
   var root = document.documentElement, pics = [].slice.call(document.querySelectorAll('.work .w-img')), busy = false;
-  var paint = function () {
+  var bar = null, long = 1, turned = null;
+  if (navbar) { bar = document.createElement('span'); bar.className = 'read'; navbar.appendChild(bar); }
+  var measure = function () { long = Math.max(1, root.scrollHeight - window.innerHeight); };
+  var paint = function () { // read everything first, then write
     busy = false;
-    var y = window.pageYOffset, vh = window.innerHeight;
-    marks.forEach(function (m) { m.style.setProperty('--turn', Math.sin(y * .0022) * 36 + 'deg'); });
-    if (navbar) navbar.style.setProperty('--read', Math.min(1, y / Math.max(1, root.scrollHeight - vh)));
-    pics.forEach(function (p) { var b = p.getBoundingClientRect(); if (b.bottom > 0 && b.top < vh) p.firstElementChild.style.setProperty('--py', ((b.top + b.height / 2) / vh - .5) * -26 + 'px'); });
-    if (words.length) { var q = quote.getBoundingClientRect(), n = (vh * .86 - q.top) / (vh * .5) * words.length; words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); }
+    var y = window.pageYOffset, vh = window.innerHeight, turn = Math.round(Math.sin(y * .0022) * 72) / 2;
+    var boxes = pics.map(function (p) { return p.getBoundingClientRect(); }), q = words.length ? quote.getBoundingClientRect() : null;
+    if (turn !== turned) { turned = turn; marks.forEach(function (m) { m.turn = turn; m.draw(); }); }
+    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, y / long) + ')';
+    pics.forEach(function (p, i) { var b = boxes[i]; if (b.bottom > 0 && b.top < vh) p.firstElementChild.style.transform = 'translateY(' + (((b.top + b.height / 2) / vh - .5) * -18).toFixed(1) + 'px) scale(1.02)'; });
+    if (q && q.top < vh && q.bottom > 0) { var n = (vh * .86 - q.top) / (vh * .5) * words.length; words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); }
   };
+  measure(); window.addEventListener('load', measure); window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
   // CEO words light up while scrolling
   var quote = document.querySelector('.about-home blockquote'), words = [];
   if (quote) {
