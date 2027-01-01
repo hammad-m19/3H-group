@@ -102,7 +102,8 @@
     skel.className = 'map-skel'; skel.setAttribute('aria-hidden', 'true'); skel.innerHTML = '<b>Our office in Wapda Town</b>'; box.insertBefore(skel, map);
     var load = function () {
       window.removeEventListener('scroll', stand); close.disconnect();
-      map.addEventListener('load', function () { box.classList.remove('wait'); setTimeout(function () { skel.remove(); }, 600); });
+      // Google says it has loaded about a second before its streets are drawn, so the placeholder stays a little longer.
+      map.addEventListener('load', function () { setTimeout(function () { box.classList.remove('wait'); setTimeout(function () { skel.remove(); }, 600); }, 1300); }, { once: true });
       map.src = src;
     };
     var stand = function () { clearTimeout(wait); if (near) wait = setTimeout(load, 120); };
@@ -110,7 +111,7 @@
       if (!e[0].isIntersecting) return; early.disconnect();
       ['https://www.google.com', 'https://maps.gstatic.com', 'https://maps.googleapis.com'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); });
     }, { rootMargin: '2200px 0px' });
-    var close = new IntersectionObserver(function (e) { near = e[0].isIntersecting; stand(); }, { rootMargin: '900px 0px' });
+    var close = new IntersectionObserver(function (e) { near = e[0].isIntersecting; stand(); }, { rootMargin: '1400px 0px' });
     early.observe(box); close.observe(box); window.addEventListener('scroll', stand, { passive: true });
   });
 

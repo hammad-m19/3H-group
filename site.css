@@ -508,9 +508,9 @@ html:not(.gl) .bs-note, .flat .bs-note { position: static; margin-top: 30px; }
 
 /* map: a quiet placeholder until Google has drawn it */
 .map-wrap { position: relative; background: #E4E8F0; }
-.map-wrap iframe { position: relative; z-index: 1; transition: opacity .5s; }
-.map-wrap.wait iframe { opacity: 0; }
-.map-skel { position: absolute; inset: 0; overflow: hidden; background: repeating-linear-gradient(28deg, transparent 0 92px, #fff 92px 102px), repeating-linear-gradient(-62deg, transparent 0 148px, #F7F9FC 148px 155px), #DDE2EC; }
+.map-wrap iframe { position: relative; }
+.map-skel { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s; overflow: hidden; background: repeating-linear-gradient(28deg, transparent 0 92px, #fff 92px 102px), repeating-linear-gradient(-62deg, transparent 0 148px, #F7F9FC 148px 155px), #DDE2EC; }
+.map-wrap.wait .map-skel { opacity: 1; }
 .map-skel::before { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shim 1.5s linear infinite; }
 .map-skel b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; color: var(--ink); font-size: .98rem; font-weight: 650; padding: 12px 20px 12px 42px; border-radius: 999px; white-space: nowrap; }
 .map-skel b::before { content: ""; position: absolute; left: 18px; top: 50%; width: 12px; height: 12px; margin-top: -7px; background: var(--red); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
