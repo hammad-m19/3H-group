@@ -71,7 +71,7 @@
   var marks = [], ink = { b: ['#3B74F2', '#1E3A8A', '#2A57C4'], r: ['#FA4C66', '#D62B38', '#E63950'] }, shade = ['', 'rgba(6,10,34,.42)', 'rgba(6,10,34,.24)', 'rgba(255,255,255,.12)'];
   var towers = [[5.5, 11, 'b', .1], [17, 8, 'r', 0], [28.5, 11, 'b', .2]];
   var drawMark = function (c, deg, age) {
-    var g = c.getContext('2d'), q = c.width / 34, T = deg * Math.PI / 180, ct = Math.cos(T), st = Math.sin(T), cx = Math.cos(-.1745), sx = Math.sin(-.1745);
+    var g = c.getContext('2d', { willReadFrequently: true }), q = c.width / 34, T = deg * Math.PI / 180, ct = Math.cos(T), st = Math.sin(T), cx = Math.cos(-.1745), sx = Math.sin(-.1745);
     g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, 34, 38);
     var at = function (x, y, z) { var X = x * ct + z * st, Z = z * ct - x * st, Y = y * cx - Z * sx, D = y * sx + Z * cx, k = 220 / (220 - D); return [17 + X * k, 19 + Y * k, D]; };
     var face = function (p, fill, sh) {
@@ -93,6 +93,15 @@
     requestAnimationFrame(function up(t) { if (t0 === null) t0 = t; var a = (t - t0) / 1000; m.draw(a); if (a < 1.1) requestAnimationFrame(up); });
     c.parentNode.addEventListener('pointerenter', function () { if (hov !== null) return; requestAnimationFrame(function spin(t) { if (hov === null) hov = t; var k = Math.min(1, (t - hov) / 1100); m.draw(9, 360 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(spin); else hov = null; }); });
   });
+
+  // Google Maps is heavy: load it only when it is on screen and the page stands still
+  var map = document.querySelector('.contact .map-wrap iframe');
+  if (map && see) {
+    var src = map.src, wait, near = false; map.removeAttribute('src');
+    var stand = function () { clearTimeout(wait); if (near) wait = setTimeout(function () { window.removeEventListener('scroll', stand); mo.disconnect(); map.src = src; }, 350); };
+    var mo = new IntersectionObserver(function (e) { near = e[0].isIntersecting; stand(); });
+    mo.observe(map); window.addEventListener('scroll', stand, { passive: true });
+  }
 
   if (calm) return;
   var root = document.documentElement, pics = [].slice.call(document.querySelectorAll('.work .w-img')), busy = false;
