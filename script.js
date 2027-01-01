@@ -94,14 +94,25 @@
     c.parentNode.addEventListener('pointerenter', function () { if (hov !== null) return; requestAnimationFrame(function spin(t) { if (hov === null) hov = t; var k = Math.min(1, (t - hov) / 1100); m.draw(9, 360 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(spin); else hov = null; }); });
   });
 
-  // Google Maps is heavy: load it only when it is on screen and the page stands still
-  var map = document.querySelector('.contact .map-wrap iframe');
-  if (map && see) {
-    var src = map.src, wait, near = false; map.removeAttribute('src');
-    var stand = function () { clearTimeout(wait); if (near) wait = setTimeout(function () { window.removeEventListener('scroll', stand); mo.disconnect(); map.src = src; }, 350); };
-    var mo = new IntersectionObserver(function (e) { near = e[0].isIntersecting; stand(); });
-    mo.observe(map); window.addEventListener('scroll', stand, { passive: true });
-  }
+  // Google Maps is heavy. A placeholder shows at once, the connection opens early,
+  // and the map itself loads just before it is on screen, in a short pause between scrolls.
+  if (see) document.querySelectorAll('.map-wrap iframe').forEach(function (map) {
+    var box = map.parentNode, src = map.src, wait, near = false, skel = document.createElement('div');
+    map.removeAttribute('src'); map.removeAttribute('loading'); box.classList.add('wait');
+    skel.className = 'map-skel'; skel.setAttribute('aria-hidden', 'true'); skel.innerHTML = '<b>Our office in Wapda Town</b>'; box.insertBefore(skel, map);
+    var load = function () {
+      window.removeEventListener('scroll', stand); close.disconnect();
+      map.addEventListener('load', function () { box.classList.remove('wait'); setTimeout(function () { skel.remove(); }, 600); });
+      map.src = src;
+    };
+    var stand = function () { clearTimeout(wait); if (near) wait = setTimeout(load, 120); };
+    var early = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return; early.disconnect();
+      ['https://www.google.com', 'https://maps.gstatic.com', 'https://maps.googleapis.com'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); });
+    }, { rootMargin: '2200px 0px' });
+    var close = new IntersectionObserver(function (e) { near = e[0].isIntersecting; stand(); }, { rootMargin: '900px 0px' });
+    early.observe(box); close.observe(box); window.addEventListener('scroll', stand, { passive: true });
+  });
 
   if (calm) return;
   var root = document.documentElement, pics = [].slice.call(document.querySelectorAll('.work .w-img')), busy = false;
