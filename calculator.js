@@ -1,5 +1,5 @@
 /* 3H Group construction cost calculator.
-   Rates: confirmed by the CEO on 20 Dec 2026. All rates are without taxes.
+   Rates: confirmed by the CEO on 20 Dec 2026.
    When a rate changes, change it here, in the rate tables and in llms.txt. */
 (function () {
   'use strict';
@@ -98,7 +98,7 @@
       parts.push(label('place'));
       if (v.corner) { parts.push('Corner plot'); }
       $('.calc-wa').href = 'https://wa.me/923003399061?text=' + encodeURIComponent(
-        w.hello + '\n' + parts.join(', ') + '\n' + w.estimate + ': ' + total + ' (without taxes)');
+        w.hello + '\n' + parts.join(', ') + '\n' + w.estimate + ': ' + total);
     }
     form.addEventListener('input', update);
     form.addEventListener('change', update);
